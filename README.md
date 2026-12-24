@@ -1,32 +1,72 @@
-# React + TypeScript + Vite
+# SnapCard Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A browser-based generator for technical cards, infographics, comparisons, and release notes with export to PNG (3x DPI) and SVG. It provides three card templates, four color themes, font selection, and a fixed canvas that renders without external URL resources to avoid CORS artifacts.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Three templates:** `Benchmark`, `Comparison`, `Release` — each a pure presentational component with no external image dependencies.
+- **Four color themes:** `Obsidian`, `Snow`, `Terminal`, `Sunset`. Choose between `Inter` and `JetBrains Mono` fonts, with an optional background grid.
+- **Fixed canvas:** 800×450px (16:9) inside `CanvasStage`. No external URL resources in templates — only `lucide-react` SVG icons and CSS gradients, so PNG/SVG export stays stable without CORS artifacts.
+- **Auto-save and export:** state persists to `localStorage`, and you can export the canvas to PNG (3x DPI) or SVG.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** 19.3.1
+- **React DOM** 19.3.1
+- **TypeScript** ~7.1.2 (strict mode)
+- **Vite** 8.4.5
+- **Tailwind CSS** v4 (`@tailwindcss/vite` 4.3.5)
+- **lucide-react** 1.96.0 — SVG icons
+- **html-to-image** 2.3.3 — PNG/SVG export
+- **@vitejs/plugin-react** 6.3.1
+- **oxlint** 1.98.0 — linting
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+src/
+├── App.tsx                          # State owner for CardState and canvasRef
+├── main.tsx                         # React 19 entry point
+├── index.css                        # Tailwind v4 base styles
+├── types/
+│   └── card.ts                      # TypeScript types and card data contracts
+├── constants/
+│   └── presets.ts                   # Default states and color themes
+├── utils/
+│   └── exportImage.ts               # DOM-to-PNG/SVG rendering utilities
+└── components/
+    ├── Header.tsx                   # Top bar and export triggers
+    ├── Sidebar.tsx                  # Content and style editor controls
+    ├── CanvasStage.tsx              # Preview canvas wrapper with fixed proportions
+    └── templates/
+        ├── BenchmarkCard.tsx        # Benchmark template component
+        ├── ComparisonCard.tsx       # Comparison template component
+        └── ReleaseCard.tsx          # Release notes template component
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Getting Started
+
+```bash
+git clone https://github.com/Nurlybek01/snapcard-studio.git
+cd snapcard-studio
+npm install
+npm run dev
+```
+
+Open the URL shown in the terminal (usually `http://localhost:5173`) to start editing.
+
+### Build
+
+```bash
+npm run build
+```
+
+The production build outputs to `dist/`.
+
+### Preview
+
+```bash
+npm run preview
+```
+
+Serves the built output locally.
